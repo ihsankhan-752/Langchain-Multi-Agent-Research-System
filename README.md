@@ -1,4 +1,4 @@
-Here is a clean, recruiter-ready **`README.md`** tailored specifically to your `Langchain-Multi-Agent-Research-System` repository—covering the 4-stage architecture, multi-strategy web scraping, LCEL chains, and your new **InsightPulse** Streamlit UI.
+Here is the complete, clean **`README.md`** ready to copy-paste directly into your file—with `ihsankhan-752` filled in and no trailing notes:
 
 ```markdown
 # 🔬 Multi-Agent Deep Research System (`InsightPulse`)
@@ -78,7 +78,7 @@ Langchain-Multi-Agent-Research-System/
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/YOUR_USERNAME/Langchain-Multi-Agent-Research-System.git](https://github.com/YOUR_USERNAME/Langchain-Multi-Agent-Research-System.git)
+git clone [https://github.com/ihsankhan-752/Langchain-Multi-Agent-Research-System.git](https://github.com/ihsankhan-752/Langchain-Multi-Agent-Research-System.git)
 cd Langchain-Multi-Agent-Research-System
 
 ```
