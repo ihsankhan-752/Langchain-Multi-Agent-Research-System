@@ -1,18 +1,27 @@
 import streamlit as st
 from src.pipelines.pipeline import run_research_pipeline
 
+# --- Page Config ---
 st.set_page_config(
-    page_title="InsightPulse — AI Research Briefs",
+    page_title="BriefForge — AI Research Briefs",
     page_icon="✦",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
+# --- Minimal Dark Product Styling ---
 st.markdown(
     """
     <style>
+        /* Hide Streamlit default menu, footer, and top-right Share/GitHub toolbar */
         #MainMenu {visibility: hidden;}
         footer {visibility: hidden;}
+        [data-testid="stToolbar"] {display: none !important;}
+        [data-testid="stDecoration"] {display: none !important;}
+        [data-testid="stStatusWidget"] {display: none !important;}
+        header[data-testid="stHeader"] {
+            background: transparent !important;
+        }
 
         .stApp {
             background-color: #090D16;
@@ -126,6 +135,7 @@ def extract_text(content) -> str:
     return str(content)
 
 
+# --- Session State ---
 if "result" not in st.session_state:
     st.session_state.result = None
 if "active_topic" not in st.session_state:
@@ -149,8 +159,9 @@ def load_from_history(item: dict):
     }
 
 
+# --- Sidebar ---
 with st.sidebar:
-    st.markdown("## ✦ InsightPulse")
+    st.markdown("## ✦ BriefForge")
     st.caption("Autonomous Web Intelligence & Executive Briefs")
 
     st.divider()
@@ -199,6 +210,7 @@ with st.sidebar:
         st.session_state.query_box = ""
         st.rerun()
 
+# --- Main Workspace ---
 st.markdown('<div class="brand-pill">✦ LIVE WEB INTELLIGENCE</div>', unsafe_allow_html=True)
 st.markdown('<h1 class="hero-heading">Deep Research, Synthesized in Seconds.</h1>', unsafe_allow_html=True)
 st.markdown(
@@ -206,6 +218,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Value Cards (shown when no report is active yet)
 if not st.session_state.result:
     st.markdown(
         """
@@ -227,6 +240,7 @@ if not st.session_state.result:
         unsafe_allow_html=True,
     )
 
+# --- Search Input Bar ---
 col_input, col_btn = st.columns([4.4, 1.2])
 with col_input:
     topic = st.text_input(
@@ -238,6 +252,7 @@ with col_input:
 with col_btn:
     generate_btn = st.button("🚀 Generate", type="primary", use_container_width=True)
 
+# --- Execute Research ---
 if generate_btn:
     if not topic.strip():
         st.warning("⚠️ Please enter a topic above before generating a brief.")
@@ -259,6 +274,7 @@ if generate_btn:
             })
             st.rerun()
 
+# --- Render Generated Brief ---
 if st.session_state.result:
     st.divider()
 
