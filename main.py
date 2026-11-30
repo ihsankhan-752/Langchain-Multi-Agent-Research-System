@@ -1,6 +1,6 @@
-from src.tools.tools import web_search, scrape_url
-from rich import print
+from src.pipelines.pipeline import run_research_pipeline
 
-# results = web_search.invoke("Latest News on AI")
-scraped = scrape_url.invoke("https://www.bbc.com/news/topics/ce1qrvleleqt")
-print(scraped)
+
+topic = "The Impact of AI on the Job Market in 2026"
+
+run_research_pipeline(topic)

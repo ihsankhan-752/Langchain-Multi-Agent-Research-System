@@ -4,7 +4,7 @@
 from langchain.agents import create_agent
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.output_parsers import StrOutputParser    
-from tools.tools import web_search, scrape_url
+from src.tools.tools import web_search, scrape_url
 import os
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
@@ -50,11 +50,11 @@ llm = ChatGoogleGenerativeAI(api_key = os.getenv("GOOGLE_API_KEY"), model = "gem
 
 
 def build_search_agent():
-    return create_agent(llm = llm, tools = [web_search], system_prompt = WEB_SEARCH_AGENT_PROMPT)
+    return create_agent(model = llm, tools = [web_search], system_prompt = WEB_SEARCH_AGENT_PROMPT)
 
 
 def build_reader_agent():
-    return create_agent(llm = llm, tools = [scrape_url], system_prompt = WEB_SCRAPER_AGENT_PROMPT)
+    return create_agent(model = llm, tools = [scrape_url], system_prompt = WEB_SCRAPER_AGENT_PROMPT)
 
 
 
