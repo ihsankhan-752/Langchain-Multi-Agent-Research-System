@@ -139,8 +139,3 @@ python main.py
 * [ ] Structured JSON output via Pydantic schemas for programmatic API consumption
 * [ ] FastAPI backend wrapper with Server-Sent Events (SSE) for mobile/web client integration
 
-```
-
-*(Note: Remember to replace `YOUR_USERNAME` in the `git clone` URL with your actual GitHub username and ensure `.env` and `venv/` are listed in your `.gitignore` before pushing!)*
-
-```
